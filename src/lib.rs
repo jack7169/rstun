@@ -48,7 +48,10 @@ pub const TUNNEL_MODE_OUT: &str = "OUT";
 pub const UDP_PACKET_SIZE: usize = 1500;
 const QUIC_STREAM_RECEIVE_WINDOW_BYTES: u32 = 32 * 1024 * 1024;
 const QUIC_RECEIVE_WINDOW_BYTES: u32 = 64 * 1024 * 1024;
-const QUIC_SEND_WINDOW_BYTES: u64 = 64 * 1024 * 1024;
+// Data queued while the path is down is replayed when it returns, so this bounds how stale that replay can be
+// (64 MB was about a minute of 8 Mbit/s video). 4 MB is still about 5x the bandwidth-delay product at 30 Mbit/s and
+// 200 ms; measured with no throughput change at 8 Mbit/s and 70 ms.
+const QUIC_SEND_WINDOW_BYTES: u64 = 4 * 1024 * 1024;
 const QUIC_MAX_CONCURRENT_BIDI_STREAMS: u32 = 1024;
 
 lazy_static! {
